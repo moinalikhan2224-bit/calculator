@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percentage Calculator - Free Tool by MondayTool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .calculator-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: scale(1.02);
+        }
+        
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .result-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .result-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .formula {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f4f8;
+            border-radius: 10px;
+            font-size: 14px;
+            text-align: center;
+            color: #555;
+        }
+        
+        /* 🔥 BACKLINK SECTION - YAHAN SE LINK JAYEGA */
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 12px;
+        }
+        
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-card">
+        <h1>📊 Percentage Calculator</h1>
+        <div class="subtitle">Free online tool by MondayTool</div>
+        
+        <div class="input-group">
+            <label>What is</label>
+            <input type="number" id="percentage" placeholder="Enter percentage (e.g., 20)">
+        </div>
+        
+        <div class="input-group">
+            <label>of what number?</label>
+            <input type="number" id="value" placeholder="Enter value (e.g., 500)">
+        </div>
+        
+        <button onclick="calculate()">Calculate ➡️</button>
+        
+        <div class="result" id="result">
+            <div class="result-label">Result:</div>
+            <div class="result-value">—</div>
+        </div>
+        
+        <div class="formula">
+            📐 Formula: <strong>P% × V = Result</strong><br>
+            Example: 20% of 500 = 100
+        </div>
+        
+        <!-- 🔥 YAHAN BACKLINK HAI - DO NOT REMOVE -->
+        <div class="footer">
+            🔧 Free tool by <a href="https://mondaytool.com" target="_blank">MondayTool.com</a>
+        </div>
+    </div>
+    
+    <script>
+        function calculate() {
+            let percentage = parseFloat(document.getElementById('percentage').value);
+            let value = parseFloat(document.getElementById('value').value);
+            
+            if (isNaN(percentage) || isNaN(value)) {
+                document.getElementById('result').innerHTML = `
+                    <div class="result-label">Result:</div>
+                    <div class="result-value">Please enter valid numbers</div>
+                `;
+                return;
+            }
+            
+            let result = (percentage / 100) * value;
+            
+            document.getElementById('result').innerHTML = `
+                <div class="result-label">${percentage}% of ${value} is:</div>
+                <div class="result-value">${result}</div>
+            `;
+        }
+        
+        // Enter key press par calculate ho
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                calculate();
+            }
+        });
+    </script>
+</body>
+</html>
